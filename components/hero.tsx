@@ -193,7 +193,7 @@ export default function Hero() {
 
           <div className="flex space-x-4">
             {[
-              { Icon: Github, url: "https://github.com/Dibyo10" },
+              { Icon: Github, url: "https://github.com/dibyo10" },
               { Icon: Linkedin, url: "https://www.linkedin.com/in/dibyo-chakraborty-2a7309317/" },
               { Icon: Instagram, url: "https://www.instagram.com/dibyo._.chakraborty/" },
               { Icon: Mail, url: "mailto:dibyo.dc@gmail.com" },
