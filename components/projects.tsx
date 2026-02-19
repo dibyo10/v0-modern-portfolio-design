@@ -26,7 +26,7 @@ const projects = [
     image: "/images/go_rate_limit.jpg",
     tags: ["Go","System Design", "Concurrency", "Algorithms", "Backend"],
     challenges: ["Concurrency correctness", "Lazy time computation", "Algorithmic invariants"],
-    github: "https://github.com/Dibyo10/System_Design_Learnings/tree/main/Rate_Limiting",
+    github: "https://github.com/dibyo10/System_Design_Learnings/tree/main/Rate_Limiting",
     demo: null,
     inProgress: false,
   },
