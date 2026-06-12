@@ -30,10 +30,11 @@ export default function About() {
           transition={{ duration: 0.5 }}
           className="text-center mb-16"
         >
+          <p className="section-label mb-3">00 / who I am</p>
           <h2 className="text-3xl md:text-4xl font-bold mb-4">About Me</h2>
           <div className="w-20 h-1 bg-primary mx-auto mb-8"></div>
           <p className="max-w-2xl mx-auto text-gray-300">
-            Systems-first AI & backend engineer who builds production-grade AI-powered systems by reasoning from first principles and shipping working software.
+            AI systems and backend engineer building reliable agentic systems under real-world constraints — with a strong focus on reliability, deterministic verification, and evidence-grounded reasoning.
           </p>
         </motion.div>
 
@@ -54,10 +55,10 @@ export default function About() {
           >
             <h3 className="text-2xl font-bold mb-4">What I Do</h3>
             <p className="text-gray-300 mb-4">
-              I build AI-powered systems, backend infrastructure, and tools that prioritize correctness over convenience.
+              I've shipped production software serving 2k+ daily active users and 10k+ conversations, and I design world-model-inspired reasoning systems for scientific troubleshooting and optimization.
             </p>
             <p className="text-gray-300">
-              Currently studying computer science, focused on building reliable AI systems that fail predictably and recover gracefully.
+              I build AI-powered systems, backend infrastructure, and tools that prioritize correctness over convenience — systems that fail predictably and recover gracefully.
             </p>
           </motion.div>
         </div>
@@ -77,7 +78,7 @@ export default function About() {
               <h3 className="text-xl font-semibold">Technical Skills</h3>
             </div>
             <p className="text-gray-300">
-              Go, Python, TypeScript for backend systems. ML/DL fundamentals (neural nets, optimization, gradient flow). LLM engineering: tool calling, RAG, prompt caching. Redis, MongoDB, Pinecone.
+              Go, Python, TypeScript, Ruby for backend systems. Agentic systems: tool calling, RAG, MCP, LangGraph. ML fundamentals from transformers to boosting. PostgreSQL, MongoDB, Neo4j, and vector stores.
             </p>
           </motion.div>
 
@@ -92,10 +93,10 @@ export default function About() {
               <div className="bg-primary/10 p-3 rounded-full mr-4">
                 <GraduationCap className="h-6 w-6 text-primary" />
               </div>
-              <h3 className="text-xl font-semibold">Engineering Philosophy</h3>
+              <h3 className="text-xl font-semibold">Education</h3>
             </div>
             <p className="text-gray-300">
-              Design before code. AI as an assistant, never the decision-maker. Build tools that fail loudly.
+              B.S. in Computer Science at BITS Pilani (2024–2028), CGPA 9.3/10. Design before code. AI as an assistant, never the decision-maker.
             </p>
             
           </motion.div>
@@ -114,7 +115,7 @@ export default function About() {
               <h3 className="text-xl font-semibold">Current Focus</h3>
             </div>
             <p className="text-gray-300">
-              Building production LLM systems with agentic workflows, schema validation, and self-healing execution loops. Backend infrastructure in Go with concurrency-safe patterns.
+              World-model-inspired agentic systems for scientific reasoning at Lemnisca — evidence-grounded pipelines with deterministic verification loops, published at CAISc 2026.
             </p>
           </motion.div>
         </div>

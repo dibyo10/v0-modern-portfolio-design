@@ -6,59 +6,57 @@ import { TerminalAnimation } from "@/components/terminal-animation"
 
 const skillCategories = [
   {
-    name: "Go",
+    name: "Languages",
     capabilities: [
-      "Concurrency-safe HTTP servers (Gin)",
-      "Rate limiters from scratch",
-      "Mutexes, RWLocks, worker patterns",
-      "Algorithmic correctness & invariants",
+      "Go — concurrency-safe servers & systems",
+      "Python — AI/ML pipelines & services",
+      "TypeScript — production LLM backends",
+      "Ruby — Rails monolith development",
     ],
   },
   {
-    name: "Python",
+    name: "Backend & Systems",
     capabilities: [
-      "FastAPI backend services",
-      "LangChain & LangGraph orchestration",
-      "ML inference pipelines (batching, latency, error handling)",
-      "RoBERTa sentiment analysis",
+      "REST APIs & gRPC",
+      "Concurrency & distributed workers",
+      "Queues (BullMQ) & caching",
+      "Observability & rate limiting",
     ],
   },
   {
-    name: "TypeScript",
+    name: "AI/ML Systems",
     capabilities: [
-      "Production LLM backends (Express, Hono)",
-      "Type-safe API clients",
-      "Streaming response handlers",
-      "Webhook integrations",
+      "Agentic systems & tool calling",
+      "RAG, embeddings & vector search",
+      "MCP & LangGraph orchestration",
+      "Deterministic verification loops",
     ],
   },
   {
-    name: "ML & Deep Learning",
+    name: "Machine Learning",
     capabilities: [
-      "Neural network fundamentals (ANNs, backprop, gradient flow)",
-      "Sequence models (RNNs, BPTT, vanishing gradients)",
-      "Optimization dynamics (SGD, momentum, Adam)",
-      "Representation learning (embeddings, cosine similarity)",
-      "Practical NLP models (RoBERTa inference, weak supervision)",
+      "Neural networks & Transformers",
+      "LSTMs & sequence models",
+      "Regression, SVMs, decision trees",
+      "Bagging & boosting ensembles",
     ],
   },
   {
-    name: "LLM Engineering",
+    name: "Databases",
     capabilities: [
-      "Multi-provider tool calling",
-      "RAG with Vector DBs (Pinecone, Qdrant, FAISS)",
-      "Agent control flow & failure analysis",
-      "Prompt caching & MCP integration",
-    ],
-  },
-  {
-    name: "Backend & Data",
-    capabilities: [
-      "MongoDB batching, caching, indexing",
-      "Redis + Lua rate limiting",
-      "Go implementation of rate limiting industrial strategies from scratch",
-      "GCP (Cloud Run, GCS, Vertex AI)",
+      "PostgreSQL & MongoDB",
+      "Neo4j graph modeling",
+      "Pinecone, Qdrant, FAISS vector stores",
       "N+1 elimination & query optimization",
+    ],
+  },
+  {
+    name: "Infrastructure",
+    capabilities: [
+      "Docker & Git workflows",
+      "Google Cloud (GCP)",
+      "AWS",
+      "HuggingFace Spaces",
     ],
   },
 ]
@@ -93,6 +91,7 @@ export default function Skills() {
           transition={{ duration: 0.5 }}
           className="text-center mb-16"
         >
+          <p className="section-label mb-3">03 / the toolbox</p>
           <h2 className="text-3xl md:text-4xl font-bold mb-4">Skills</h2>
           <div className="w-20 h-1 bg-primary mx-auto mb-8"></div>
           <p className="max-w-2xl mx-auto text-gray-300">

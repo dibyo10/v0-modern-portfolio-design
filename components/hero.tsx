@@ -5,29 +5,44 @@ import { motion } from "framer-motion"
 import { Button } from "@/components/ui/button"
 import { Github, Linkedin, Mail, Instagram, FileText } from "lucide-react"
 
+const roles = ["AI Systems Engineer", "Backend Engineer", "Agentic Systems Builder"]
+
 export default function Hero() {
   const [text, setText] = useState("")
-  const fullText = "AI & Backend Engineer"
-  const [index, setIndex] = useState(0)
+  const [roleIndex, setRoleIndex] = useState(0)
+  const [isDeleting, setIsDeleting] = useState(false)
   const [showCursor, setShowCursor] = useState(true)
   const backgroundRef = useRef<HTMLDivElement>(null)
 
-  // Typing effect
+  // Cycling typewriter effect across roles
   useEffect(() => {
-    if (index < fullText.length) {
-      const timeout = setTimeout(() => {
-        setText((prev) => prev + fullText[index])
-        setIndex((prev) => prev + 1)
-      }, 100)
-      return () => clearTimeout(timeout)
+    const current = roles[roleIndex]
+    let timeout: ReturnType<typeof setTimeout>
+
+    if (!isDeleting && text === current) {
+      timeout = setTimeout(() => setIsDeleting(true), 2200)
+    } else if (isDeleting && text === "") {
+      setIsDeleting(false)
+      setRoleIndex((prev) => (prev + 1) % roles.length)
     } else {
-      // When typing is complete, blink the cursor
-      const blinkInterval = setInterval(() => {
-        setShowCursor((prev) => !prev)
-      }, 500)
-      return () => clearInterval(blinkInterval)
+      timeout = setTimeout(
+        () => {
+          setText(isDeleting ? current.slice(0, text.length - 1) : current.slice(0, text.length + 1))
+        },
+        isDeleting ? 40 : 90,
+      )
     }
-  }, [index])
+
+    return () => clearTimeout(timeout)
+  }, [text, isDeleting, roleIndex])
+
+  // Cursor blink
+  useEffect(() => {
+    const blinkInterval = setInterval(() => {
+      setShowCursor((prev) => !prev)
+    }, 500)
+    return () => clearInterval(blinkInterval)
+  }, [])
 
   // Subtle mouse follow effect for the background gradient
   useEffect(() => {
@@ -67,24 +82,12 @@ export default function Hero() {
     visible: (i: number) => ({
       scale: 1,
       transition: {
-        type: "spring",
+        type: "spring" as const,
         stiffness: 260,
         damping: 20,
         delay: 1.5 + i * 0.1,
       },
     }),
-  }
-
-  const floatingAnimation = {
-    y: ["-10px", "10px"],
-    transition: {
-      y: {
-        duration: 2,
-        repeat: Number.POSITIVE_INFINITY,
-        repeatType: "reverse",
-        ease: "easeInOut",
-      },
-    },
   }
 
   return (
@@ -124,17 +127,26 @@ export default function Hero() {
         className="container mx-auto px-4 py-16 flex flex-col md:flex-row items-center relative z-10"
       >
         <motion.div variants={containerVariants} initial="hidden" animate="visible" className="md:w-1/2 mb-10 md:mb-0">
+          <motion.div
+            variants={itemVariants}
+            className="font-mono text-xs md:text-sm text-primary tracking-widest mb-4 flex items-center gap-2"
+          >
+            <span className="inline-block w-2 h-2 rounded-full bg-primary animate-pulse" />
+            currently — Applied AI Research Engineer @ Lemnisca
+          </motion.div>
+
           <motion.h1
             variants={itemVariants}
-            className="text-4xl md:text-6xl font-bold mb-4 text-gray-100 theme-transition"
+            className="font-display text-4xl md:text-6xl font-bold mb-4 text-gray-100 theme-transition"
           >
             Hi, I'm <span className="text-primary">Dibyo Chakraborty</span>
           </motion.h1>
 
           <motion.div
             variants={itemVariants}
-            className="text-2xl md:text-3xl font-semibold mb-6 h-10 text-gray-100 theme-transition backdrop-blur-sm bg-gray-900/30 p-2 rounded-md inline-block"
+            className="font-mono text-xl md:text-2xl font-semibold mb-6 h-10 text-gray-100 theme-transition backdrop-blur-sm bg-gray-900/30 p-2 rounded-md inline-block"
           >
+            <span className="text-primary mr-2">›</span>
             {text}
             <span className={showCursor ? "opacity-100" : "opacity-0"}>|</span>
           </motion.div>
@@ -143,7 +155,9 @@ export default function Hero() {
             variants={itemVariants}
             className="text-gray-300 mb-8 text-lg theme-transition backdrop-blur-sm bg-gray-900/30 p-4 rounded-md"
           >
-            Building AI systems where correctness, cost control, and failure modes are treated as first-class citizens, not afterthoughts.
+            I build reliable agentic systems under real-world constraints — from production software serving
+            thousands of users to world-model-inspired reasoning systems for scientific troubleshooting.
+            Reliability, deterministic verification, and evidence-grounded reasoning come first.
           </motion.p>
 
           <motion.div variants={itemVariants} className="flex flex-wrap gap-4 mb-8">
@@ -160,7 +174,7 @@ export default function Hero() {
                 }}
               />
               <Button
-                onClick={() => window.open("https://www.instagram.com/dibyo._.chakraborty/", "_blank")}
+                onClick={() => document.querySelector("#contact")?.scrollIntoView({ behavior: "smooth" })}
                 className="relative bg-gray-900 hover:bg-gray-800"
               >
                 <span className="relative z-10 text-primary">Contact Me</span>
@@ -182,7 +196,7 @@ export default function Hero() {
               <motion.div className="absolute -inset-0.5 bg-gradient-to-r from-primary/50 to-red-800/50 rounded-lg blur opacity-30 group-hover:opacity-70 transition duration-300" />
               <Button
                 variant="outline"
-                onClick={() => window.open("https://drive.google.com/file/d/1miDmjV6DuwGqPEb-J0bT3d57-oyc_dRl/view?usp=sharing", "_blank")}
+                onClick={() => window.open("https://drive.google.com/file/d/1CfPZnLDJOnKU-d8OflMWTb4xJUZtQXDu/view?usp=sharing", "_blank")}
                 className="relative bg-gray-900 border-gray-700 hover:bg-gray-800"
               >
                 <FileText className="h-4 w-4 mr-2" />

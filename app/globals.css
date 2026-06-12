@@ -75,6 +75,25 @@
   body {
     @apply bg-background text-foreground;
   }
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display), sans-serif;
+    letter-spacing: -0.02em;
+  }
+  ::selection {
+    background: hsl(var(--primary) / 0.85);
+    color: hsl(var(--primary-foreground));
+  }
+}
+
+@layer components {
+  /* Mono eyebrow label used above section headings */
+  .section-label {
+    font-family: var(--font-mono), monospace;
+    @apply text-xs uppercase tracking-[0.3em] text-primary;
+  }
 }
 
 @keyframes blink {
